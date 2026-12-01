@@ -98,11 +98,10 @@ export async function runSessionAction(
     case "move-to-top-level":
       return organizer.promoteSession(session);
     case "move-to-group":
-      return organizer.assignSessionCategory(
-        session,
-        action.category,
-        action.category !== null && organizer.isPersonalSessionPin(session.key),
-      );
+      if (action.category === null || session.category !== action.category) {
+        return organizer.assignSessionCategory(session, action.category);
+      }
+      return undefined;
     case "new-group":
       return createSessionGroup(organizer, [session]);
     case "wake":
