@@ -44,7 +44,7 @@ jobs:
       github.event.workflow_run.path == '.github/workflows/linux-app-release-request.yml' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     permissions:
       contents: read
@@ -334,7 +334,7 @@ jobs:
     if: ${{ needs.validate_release.outputs.already_published != 'true' }}
     # Oldest supported build base: bundles link against this glibc, so newer
     # runners would silently drop Ubuntu 22.04/Debian 12 users.
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 45
     permissions:
       contents: read
@@ -591,7 +591,7 @@ jobs:
     needs:
       - validate_release
       - build_linux
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     permissions: {}
     outputs:
@@ -684,7 +684,7 @@ jobs:
     name: Build unsigned macOS test bundles
     if: ${{ needs.validate_release.outputs.desktop_test_bundles == 'true' }}
     needs: validate_release
-    runs-on: xcode-27
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 45
     env:
       MACOSX_DEPLOYMENT_TARGET: "13.0"
@@ -764,7 +764,7 @@ jobs:
     name: Build Windows installer
     if: ${{ needs.validate_release.outputs.already_published != 'true' && needs.validate_release.outputs.windows_build == 'true' }}
     needs: validate_release
-    runs-on: windows-2022
+    runs-on: blacksmith-4vcpu-windows-2025
     timeout-minutes: 45
     permissions:
       contents: read
@@ -829,7 +829,7 @@ jobs:
     name: Authenticode-sign Windows installer
     needs: [validate_release, build_windows]
     if: ${{ vars.OPENCLAW_RELEASE_WINDOWS_SIGNED == 'true' && needs.build_windows.result == 'success' }}
-    runs-on: windows-2025
+    runs-on: blacksmith-4vcpu-windows-2025
     timeout-minutes: 15
     environment: release-signing
     permissions:
@@ -909,7 +909,7 @@ jobs:
       - build_macos
       - build_windows
       - sign_windows
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     permissions: {}
     outputs:
@@ -1020,7 +1020,7 @@ jobs:
       group: linux-app-release-publish
       cancel-in-progress: false
       queue: max
-    runs-on: ubuntu-22.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     permissions:
       actions: read

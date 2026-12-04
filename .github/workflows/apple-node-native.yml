@@ -31,7 +31,7 @@ env:
 
 jobs:
   swift:
-    runs-on: xcode-27
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 60
     steps:
       - name: Checkout

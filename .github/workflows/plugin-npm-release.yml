@@ -1377,7 +1377,7 @@ jobs:
     name: Trusted publisher OIDC exchange
     needs: preview_plugins_npm
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.preflight_only && inputs.trusted_publisher_preflight && needs.preview_plugins_npm.outputs.has_selection == 'true' }}
-    runs-on: &linux_runner_ubuntu_latest ubuntu-latest
+    runs-on: &linux_runner_ubuntu_latest blacksmith-4vcpu-ubuntu-2604
     environment: npm-publish
     env:
       PLUGIN_MATRIX: ${{ needs.preview_plugins_npm.outputs.all_matrix }}

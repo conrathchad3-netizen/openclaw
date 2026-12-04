@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   qualify:
-    runs-on: xcode-27-xlarge
+    runs-on: blacksmith-16vcpu-ubuntu-2604
     timeout-minutes: 240
     env:
       TARGET_SHA: ${{ inputs.target_sha || github.sha }}

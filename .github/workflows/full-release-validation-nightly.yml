@@ -32,7 +32,7 @@ jobs:
   boat_nightly_runner:
     name: Provision Boat nightly runner
     if: github.repository == 'openclaw/openclaw' && github.ref == 'refs/heads/main' && !cancelled() && (vars.OPENCLAW_CI_RUNNER_BACKEND == 'boat' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'runner-canary'))
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     # Leave setup time around the 15-minute provision and 10-minute registration.
     timeout-minutes: 30
     outputs:
@@ -149,7 +149,7 @@ jobs:
     name: Remove Boat nightly runner
     needs: [boat_nightly_runner, validate]
     if: always() && github.repository == 'openclaw/openclaw' && github.ref == 'refs/heads/main' && (vars.OPENCLAW_CI_RUNNER_BACKEND == 'boat' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'runner-canary'))
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.operation == 'runner-canary' && 25 || 15 }}
     permissions:
       contents: read

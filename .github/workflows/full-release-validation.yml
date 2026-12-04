@@ -2663,7 +2663,7 @@ jobs:
         release_execution_plan,
       ]
     if: always() && !cancelled() && vars.OPENCLAW_CI_RUNNER_BACKEND == 'boat' && needs.resolve_target.result == 'success'
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     # Two sequential runners: each can take 15 minutes to provision and 10 to register.
     timeout-minutes: 55
     outputs:
@@ -3067,7 +3067,7 @@ jobs:
     name: Remove Boat release runners
     needs: [boat_release_runners, release_decision, diagnostic_drain]
     if: always() && vars.OPENCLAW_CI_RUNNER_BACKEND == 'boat'
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
     permissions:
       contents: read
