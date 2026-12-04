@@ -49,7 +49,7 @@ jobs:
   scope:
     name: Select installer platforms
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: &linux_runner_ubuntu ubuntu-24.04
+    runs-on: &linux_runner_ubuntu blacksmith-4vcpu-ubuntu-2404
     outputs:
       unix: ${{ steps.scope.outputs.unix }}
       windows: ${{ steps.scope.outputs.windows }}
@@ -396,7 +396,7 @@ jobs:
   macos-installer:
     needs: scope
     if: ${{ !cancelled() && needs.scope.result == 'success' && needs.scope.outputs.unix == 'true' }}
-    runs-on: xcode-27
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -422,7 +422,7 @@ jobs:
   windows-installer:
     needs: scope
     if: ${{ !cancelled() && needs.scope.result == 'success' && needs.scope.outputs.windows == 'true' }}
-    runs-on: windows-latest
+    runs-on: blacksmith-4vcpu-windows-2025
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -33,10 +33,10 @@ jobs:
       matrix:
         include:
           - platform: linux
-            runner: ubuntu-24.04
+            runner: blacksmith-4vcpu-ubuntu-2404
             targets: x86_64-unknown-linux-gnu
           - platform: android
-            runner: ubuntu-24.04
+            runner: blacksmith-4vcpu-ubuntu-2404
             targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
           - platform: apple
             runner: xcode-27

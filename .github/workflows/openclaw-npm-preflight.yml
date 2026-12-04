@@ -60,7 +60,7 @@ env:
 jobs:
   validate_npm_request:
     name: Validate npm preflight request
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 5
     steps:
       - name: Validate canonical preflight caller and phase

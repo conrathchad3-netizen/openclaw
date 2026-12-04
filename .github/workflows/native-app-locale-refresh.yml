@@ -53,7 +53,7 @@ jobs:
     if: >-
       github.repository == 'openclaw/openclaw' &&
       (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       sha: ${{ steps.base.outputs.sha }}
     steps:
@@ -79,7 +79,7 @@ jobs:
     name: Verify generated PR App permissions
     needs: resolve-base
     if: needs.resolve-base.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -150,7 +150,7 @@ jobs:
             ru,
             sv,
           ]
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     name: Refresh native ${{ matrix.locale }}
     steps:
       - name: Checkout
@@ -213,7 +213,7 @@ jobs:
       needs.resolve-base.result == 'success' &&
       needs.publisher-preflight.result == 'success' &&
       needs.refresh.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

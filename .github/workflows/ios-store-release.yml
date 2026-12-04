@@ -45,7 +45,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.operation == 'screenshots' && github.repository == 'openclaw/openclaw'
     permissions:
       contents: read
-    runs-on: xcode-27-xlarge
+    runs-on: blacksmith-16vcpu-ubuntu-2604
     timeout-minutes: 90
     steps:
       - name: Reserve host CPU for screenshots
@@ -193,7 +193,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.operation == 'release'))))
     permissions:
       contents: write
-    runs-on: xcode-27-xlarge
+    runs-on: blacksmith-16vcpu-ubuntu-2604
     timeout-minutes: 360
     environment: ${{ ((github.event_name == 'schedule' && github.event.schedule == '0 7 * * *') || inputs.operation == 'testflight') && 'ios-testflight' || 'ios-store-release' }}
     steps:
